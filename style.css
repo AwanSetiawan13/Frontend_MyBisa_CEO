@@ -1,0 +1,714 @@
+/* CEO custom tweaks on top of Sneat */
+.logo-dot{
+  width:20px;height:20px;border-radius:8px;
+  background: linear-gradient(135deg,#6f42c1,#00b3ff);
+  display:inline-block;
+}
+.bmcalGridHead, .bmcalGridDays{
+  display:grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: .35rem;
+  text-align:center;
+  font-size:.825rem;
+}
+.bmcalGridHead{ color: rgba(67,89,113,.6); font-weight:600; margin-bottom:.5rem;}
+.bmcalDay{
+  padding:.5rem .25rem;
+  border-radius:.5rem;
+  cursor:pointer;
+  user-select:none;
+}
+.bmcalDay:hover{ background: rgba(67,89,113,.08); }
+.bmcalDay.is-today{ outline:2px solid rgba(105,108,255,.35); }
+.bmcalDay.is-muted{ color: rgba(67,89,113,.35); }
+.bmcalDay.is-selected{ background: rgba(105,108,255,.18); font-weight:700; }
+
+
+/* ==============================================================
+   CEO Dark Mode (custom) - works with Sneat FREE
+   Trigger: html[data-ceo-theme="dark"]
+   ============================================================== */
+html[data-ceo-theme="dark"] {
+  color-scheme: dark;
+  --ceo-bg: #0f172a;          /* page background */
+  --ceo-surface: #111c2f;     /* cards / navbar */
+  --ceo-surface-2: #0b1220;   /* sidebar */
+  --ceo-border: rgba(255,255,255,.10);
+  --ceo-text: #e5e7eb;
+  --ceo-muted: rgba(229,231,235,.72);
+}
+
+html[data-ceo-theme="dark"] body {
+  background: var(--ceo-bg) !important;
+  color: var(--ceo-text);
+}
+
+/* Topbar / Navbar */
+html[data-ceo-theme="dark"] .layout-navbar,
+html[data-ceo-theme="dark"] .navbar-nav-right {
+  background: var(--ceo-surface) !important;
+  border-color: var(--ceo-border) !important;
+}
+
+/* Sidebar */
+html[data-ceo-theme="dark"] #layout-menu,
+html[data-ceo-theme="dark"] .bg-menu-theme {
+  background: var(--ceo-surface-2) !important;
+  border-color: var(--ceo-border) !important;
+}
+
+html[data-ceo-theme="dark"] .menu .menu-link,
+html[data-ceo-theme="dark"] .menu .menu-item > a {
+  color: var(--ceo-text) !important;
+}
+
+html[data-ceo-theme="dark"] .menu .menu-link:hover,
+html[data-ceo-theme="dark"] .menu .menu-item.active > .menu-link {
+  color: #ffffff !important;
+}
+
+html[data-ceo-theme="dark"] .app-brand-text,
+html[data-ceo-theme="dark"] .menu-text {
+  color: #ffffff !important;
+}
+
+/* Cards */
+html[data-ceo-theme="dark"] .card,
+html[data-ceo-theme="dark"] .modal-content {
+  background: var(--ceo-surface) !important;
+  border-color: var(--ceo-border) !important;
+  color: var(--ceo-text);
+}
+
+html[data-ceo-theme="dark"] .card-header,
+html[data-ceo-theme="dark"] .modal-header,
+html[data-ceo-theme="dark"] .modal-footer {
+  border-color: var(--ceo-border) !important;
+}
+
+/* Typography */
+html[data-ceo-theme="dark"] .text-muted,
+html[data-ceo-theme="dark"] small,
+html[data-ceo-theme="dark"] .form-text {
+  color: var(--ceo-muted) !important;
+}
+
+html[data-ceo-theme="dark"] .breadcrumb-item,
+html[data-ceo-theme="dark"] .breadcrumb-item a {
+  color: var(--ceo-muted) !important;
+}
+
+/* Forms */
+html[data-ceo-theme="dark"] .form-control,
+html[data-ceo-theme="dark"] .form-select,
+html[data-ceo-theme="dark"] .input-group-text {
+  background: rgba(255,255,255,.04) !important;
+  border-color: var(--ceo-border) !important;
+  color: var(--ceo-text) !important;
+}
+
+html[data-ceo-theme="dark"] .form-control::placeholder {
+  color: rgba(229,231,235,.55) !important;
+}
+
+/* Tables */
+html[data-ceo-theme="dark"] .table {
+  color: var(--ceo-text);
+}
+
+html[data-ceo-theme="dark"] .table > :not(caption) > * > * {
+  background: transparent !important;
+  border-color: var(--ceo-border) !important;
+}
+
+html[data-ceo-theme="dark"] .table thead th {
+  color: rgba(229,231,235,.82) !important;
+}
+
+/* Dropdowns */
+html[data-ceo-theme="dark"] .dropdown-menu {
+  background: var(--ceo-surface) !important;
+  border-color: var(--ceo-border) !important;
+}
+
+html[data-ceo-theme="dark"] .dropdown-item {
+  color: var(--ceo-text) !important;
+}
+
+html[data-ceo-theme="dark"] .dropdown-item:hover {
+  background: rgba(255,255,255,.06) !important;
+}
+
+/* Buttons */
+html[data-ceo-theme="dark"] .btn-outline-secondary {
+  border-color: var(--ceo-border) !important;
+  color: var(--ceo-text) !important;
+}
+
+html[data-ceo-theme="dark"] .btn-outline-secondary:hover {
+  background: rgba(255,255,255,.08) !important;
+}
+
+/* Calendar minor adjustments */
+html[data-ceo-theme="dark"] .bmcalDay:hover { background: rgba(255,255,255,.06) !important; }
+html[data-ceo-theme="dark"] .bmcalDay.is-muted { color: rgba(229,231,235,.35) !important; }
+
+/* ==============================================================
+   Navbar stays on top while scrolling
+   ============================================================== */
+#layout-navbar{
+  position: sticky;
+  top: .75rem;
+  z-index: 1030;
+}
+
+/* Make search suggestion dropdown usable */
+.navbar-nav .nav-item.d-flex.align-items-center{
+  position: relative;
+}
+
+.ceo-search-menu{
+  width: min(420px, calc(100vw - 2rem));
+  max-height: 320px;
+  overflow: auto;
+}
+
+/* ==============================================================
+   Table paddings: left/right consistent (thead + tbody)
+   Keep table from looking "wider" by using same padding everywhere.
+   ============================================================== */
+.table > :not(caption) > * > *{
+  padding-left: 1rem !important;
+  padding-right: 1rem !important;
+  vertical-align: middle;
+}
+
+/* Center tbody values to match Aksi column (tdActions) */
+.table tbody td{
+  text-align: center;
+}
+
+.tdActions{
+  text-align: center;
+}
+.tdActions .d-flex{
+  justify-content: center !important;
+  align-items: center !important;
+}
+
+/* ==============================================================
+   Notifikasi / Payroll / Penilaian - layout helpers
+   ============================================================== */
+.ceo-card-accent{
+  border-top: 4px solid rgba(105,108,255,.85);
+}
+
+/* ==============================================================
+   Accent line for ALL content cards (like the screenshot)
+   - only applies to cards inside main content area
+   ============================================================== */
+.layout-page .content-wrapper .card{
+  position: relative;
+  overflow: hidden;
+}
+.layout-page .content-wrapper .card::before{
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: rgba(105,108,255,.85);
+  border-top-left-radius: var(--bs-border-radius);
+  border-top-right-radius: var(--bs-border-radius);
+}
+
+/* Optional escape hatch */
+.layout-page .content-wrapper .card.no-accent::before{ display:none; }
+
+.ceo-pill-toggle{
+  max-width: 620px;
+  margin-left: auto;
+  margin-right: auto;
+  background: rgba(67,89,113,.06);
+  padding: .4rem;
+  border-radius: 999px;
+}
+.ceo-pill-toggle .nav-link{
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.ceo-form-stack{
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.ceo-target-box{
+  background: rgba(67,89,113,.10);
+  border: 1px solid rgba(67,89,113,.18);
+  border-radius: .5rem;
+  padding: .75rem 1rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .75rem 1rem;
+  min-height: 64px;
+}
+
+.ceo-target-hint{
+  padding-top: .25rem;
+  white-space: nowrap;
+}
+
+.ceo-box{
+  background: rgba(67,89,113,.04);
+}
+
+.ceo-eq{
+  padding-bottom: .35rem;
+}
+
+@media (max-width: 767.98px){
+  .ceo-target-box{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ceo-pill-toggle{ max-width: 100%; }
+}
+
+html[data-ceo-theme="dark"] .ceo-pill-toggle{
+  background: rgba(255,255,255,.06);
+}
+html[data-ceo-theme="dark"] .ceo-target-box{
+  background: rgba(255,255,255,.06);
+  border-color: rgba(255,255,255,.10);
+}
+html[data-ceo-theme="dark"] .ceo-box{
+  background: rgba(255,255,255,.03);
+}
+
+/* ==============================================================
+   Diskusi (group chat) helpers
+   ============================================================== */
+.ceo-discuss-wrap{ display:grid; grid-template-columns: 320px 1fr; gap: 1.25rem; }
+.ceo-discuss-groups{ max-height: 520px; overflow:auto; }
+.ceo-discuss-messages{
+  height: 420px;
+  overflow:auto;
+  padding: 1rem;
+  border: 1px solid rgba(67,89,113,.18);
+  border-radius: .75rem;
+  background: rgba(67,89,113,.03);
+}
+.ceo-msg{ display:flex; margin-bottom: .75rem; }
+.ceo-msg.me{ justify-content:flex-end; }
+.ceo-bubble{
+  max-width: min(520px, 90%);
+  padding: .6rem .85rem;
+  border-radius: .85rem;
+  border: 1px solid rgba(67,89,113,.18);
+  background: #fff;
+}
+.ceo-msg.me .ceo-bubble{
+  background: rgba(105,108,255,.10);
+  border-color: rgba(105,108,255,.25);
+}
+.ceo-bubble .meta{ font-size: .75rem; color: rgba(67,89,113,.65); margin-bottom:.25rem; }
+.ceo-bubble .text{ margin:0; }
+
+@media (max-width: 991.98px){
+  .ceo-discuss-wrap{ grid-template-columns: 1fr; }
+}
+
+html[data-ceo-theme="dark"] .ceo-discuss-messages{
+  background: rgba(255,255,255,.03);
+  border-color: rgba(255,255,255,.10);
+}
+html[data-ceo-theme="dark"] .ceo-bubble{
+  background: rgba(255,255,255,.04);
+  border-color: rgba(255,255,255,.10);
+}
+html[data-ceo-theme="dark"] .ceo-msg.me .ceo-bubble{
+  background: rgba(105,108,255,.16);
+  border-color: rgba(105,108,255,.30);
+}
+
+/* ==============================================================
+   Diskusi - WhatsApp-like layout (static demo)
+   Target root: #waDiscussApp
+   ============================================================== */
+#waDiscussApp { overflow: hidden; }
+#waDiscussApp .wa-shell{
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  min-height: clamp(560px, 72vh, 820px);
+}
+#waDiscussApp .wa-chats{
+  border-right: 1px solid rgba(67,89,113,.16);
+  background: rgba(67,89,113,.02);
+}
+#waDiscussApp .wa-chats-head{
+  padding: 1rem;
+  border-bottom: 1px solid rgba(67,89,113,.16);
+}
+#waDiscussApp .wa-chat-list{
+  max-height: calc(clamp(560px, 72vh, 820px) - 86px);
+  overflow: auto;
+}
+#waDiscussApp .wa-chat-item{
+  border: 0;
+  border-bottom: 1px solid rgba(67,89,113,.10);
+  background: transparent;
+  width: 100%;
+  text-align: left;
+  padding: .75rem 1rem;
+  display: flex;
+  gap: .75rem;
+  align-items: center;
+  cursor: pointer;
+}
+#waDiscussApp .wa-chat-item:hover{ background: rgba(67,89,113,.06); }
+#waDiscussApp .wa-chat-item.active{ background: rgba(105,108,255,.12); }
+
+#waDiscussApp .wa-chat-meta{
+  display:flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .5rem;
+}
+#waDiscussApp .wa-last{
+  display:flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5rem;
+  margin-top: .1rem;
+}
+#waDiscussApp .wa-last small{
+  display:block;
+  max-width: 210px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#waDiscussApp .wa-chat{
+  display:flex;
+  flex-direction: column;
+  background: #fff;
+}
+#waDiscussApp .wa-chat-head{
+  padding: .75rem 1rem;
+  border-bottom: 1px solid rgba(67,89,113,.16);
+  display:flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+#waDiscussApp .wa-chat-title{
+  display:flex;
+  align-items:center;
+  gap: .75rem;
+}
+#waDiscussApp .wa-chat-body{
+  flex: 1;
+  padding: 1rem;
+  overflow: auto;
+  background:
+    radial-gradient(circle at 0 0, rgba(105,108,255,.06) 0, rgba(255,255,255,0) 60%),
+    radial-gradient(circle at 100% 0, rgba(105,108,255,.05) 0, rgba(255,255,255,0) 55%),
+    radial-gradient(circle at 30% 70%, rgba(67,89,113,.05) 0, rgba(255,255,255,0) 60%),
+    #fbfbff;
+}
+#waDiscussApp .wa-compose{
+  padding: .75rem 1rem;
+  border-top: 1px solid rgba(67,89,113,.16);
+  background: #fff;
+}
+#waDiscussApp .wa-msg{
+  display:flex;
+  margin-bottom: .6rem;
+}
+#waDiscussApp .wa-msg.me{ justify-content: flex-end; }
+#waDiscussApp .wa-bubble{
+  max-width: min(520px, 78%);
+  border-radius: 14px;
+  padding: .6rem .75rem;
+  background: #ffffff;
+  border: 1px solid rgba(67,89,113,.14);
+  box-shadow: 0 2px 6px rgba(67,89,113,.08);
+}
+#waDiscussApp .wa-msg.me .wa-bubble{
+  background: rgba(105,108,255,.10);
+  border-color: rgba(105,108,255,.22);
+}
+#waDiscussApp .wa-bubble .wa-meta{
+  font-size: .72rem;
+  color: rgba(67,89,113,.72);
+  margin-bottom: .2rem;
+  display:flex;
+  justify-content: space-between;
+  gap: .75rem;
+}
+#waDiscussApp .wa-text{ margin: 0; white-space: pre-wrap; word-break: break-word; }
+#waDiscussApp .wa-attach{
+  margin-top: .45rem;
+  display:flex;
+  gap: .6rem;
+  align-items: flex-start;
+}
+#waDiscussApp .wa-attach img{
+  width: 140px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid rgba(67,89,113,.16);
+}
+#waDiscussApp .wa-file{
+  display:flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .55rem .6rem;
+  border-radius: 12px;
+  border: 1px solid rgba(67,89,113,.14);
+  background: rgba(67,89,113,.04);
+  min-width: 220px;
+}
+#waDiscussApp .wa-file .bx{
+  font-size: 1.35rem;
+}
+#waDiscussApp .wa-file .name{
+  max-width: 280px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#waDiscussApp .wa-empty{
+  height: 100%;
+  display:flex;
+  flex-direction: column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  color: rgba(67,89,113,.65);
+}
+#waDiscussApp .wa-empty i{ font-size: 3rem; margin-bottom: .5rem; color: rgba(105,108,255,.55); }
+
+@media (max-width: 991px){
+  #waDiscussApp .wa-shell{ grid-template-columns: 1fr; }
+  #waDiscussApp .wa-chats{ border-right: 0; border-bottom: 1px solid rgba(67,89,113,.16); }
+  #waDiscussApp .wa-chat-list{ max-height: 260px; }
+}
+
+/* Dark mode adjustments */
+html[data-ceo-theme="dark"] #waDiscussApp .wa-chats{
+  background: rgba(255,255,255,.02);
+  border-right-color: var(--ceo-border);
+}
+html[data-ceo-theme="dark"] #waDiscussApp .wa-chats-head,
+html[data-ceo-theme="dark"] #waDiscussApp .wa-chat-head,
+html[data-ceo-theme="dark"] #waDiscussApp .wa-compose{
+  border-color: var(--ceo-border) !important;
+  background: var(--ceo-surface) !important;
+}
+html[data-ceo-theme="dark"] #waDiscussApp .wa-chat{ background: var(--ceo-surface) !important; }
+html[data-ceo-theme="dark"] #waDiscussApp .wa-chat-body{
+  background:
+    radial-gradient(circle at 0 0, rgba(105,108,255,.10) 0, rgba(0,0,0,0) 60%),
+    radial-gradient(circle at 100% 0, rgba(105,108,255,.08) 0, rgba(0,0,0,0) 55%),
+    radial-gradient(circle at 30% 70%, rgba(255,255,255,.06) 0, rgba(0,0,0,0) 60%),
+    rgba(15,23,42,.55) !important;
+}
+html[data-ceo-theme="dark"] #waDiscussApp .wa-chat-item{ border-bottom-color: var(--ceo-border); }
+html[data-ceo-theme="dark"] #waDiscussApp .wa-chat-item:hover{ background: rgba(255,255,255,.06); }
+html[data-ceo-theme="dark"] #waDiscussApp .wa-chat-item.active{ background: rgba(105,108,255,.18); }
+html[data-ceo-theme="dark"] #waDiscussApp .wa-bubble{
+  background: rgba(255,255,255,.03);
+  border-color: var(--ceo-border);
+  color: var(--ceo-text);
+}
+html[data-ceo-theme="dark"] #waDiscussApp .wa-msg.me .wa-bubble{
+  background: rgba(105,108,255,.18);
+  border-color: rgba(105,108,255,.30);
+}
+html[data-ceo-theme="dark"] #waDiscussApp .wa-bubble .wa-meta{ color: rgba(229,231,235,.68); }
+html[data-ceo-theme="dark"] #waDiscussApp .wa-file{
+  background: rgba(255,255,255,.04);
+  border-color: var(--ceo-border);
+}
+
+/* ==============================================================
+   Dokumen Digital - lightweight file manager styling
+   ============================================================== */
+.ceo-doc-grid{
+  display:grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+@media (max-width: 1200px){ .ceo-doc-grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 576px){ .ceo-doc-grid{ grid-template-columns: 1fr; } }
+
+.ceo-doc-tile{
+  border: 1px solid rgba(67,89,113,.16);
+  border-radius: 14px;
+  padding: 1rem;
+  background: rgba(67,89,113,.02);
+  cursor:pointer;
+}
+.ceo-doc-tile:hover{ background: rgba(105,108,255,.06); border-color: rgba(105,108,255,.25); }
+.ceo-doc-tile .top{ display:flex; align-items:center; justify-content: space-between; gap: .75rem; }
+.ceo-doc-tile .name{ font-weight: 800; }
+.ceo-doc-tile .meta{ color: rgba(67,89,113,.65); font-size: .85rem; }
+
+html[data-ceo-theme="dark"] .ceo-doc-tile{
+  background: rgba(255,255,255,.03);
+  border-color: var(--ceo-border);
+}
+html[data-ceo-theme="dark"] .ceo-doc-tile:hover{
+  background: rgba(105,108,255,.10);
+  border-color: rgba(105,108,255,.35);
+}
+
+
+/* =========================================================
+   BM Table Tools (Search + Month filter) - v10
+   ========================================================= */
+.bm-table-tools{
+  border-top: 1px solid var(--bs-border-color);
+  border-bottom: 1px solid var(--bs-border-color);
+  background: var(--bs-body-bg);
+}
+.bm-table-tools .bm-search{ min-width: 260px; max-width: 420px; }
+.bm-table-tools .bm-month{ max-width: 230px; }
+.bm-table-tools .bm-search-count{ white-space: nowrap; }
+.bm-table-tools .bm-clear{ padding-inline: .55rem; }
+@media (max-width: 576px){
+  .bm-table-tools .bm-search,
+  .bm-table-tools .bm-month{ width: 100%; max-width: 100%; }
+}
+
+
+
+/* =========================================================
+   Premium UI tweaks (v11)
+   - Better search/month toolbar
+   - Hide legacy count
+   ========================================================= */
+
+.bm-search-count{ display:none !important; }
+
+/* Toolbar layout: month left, search right */
+.bm-toolbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:.75rem;
+  flex-wrap:wrap;
+}
+.bm-toolbar-left, .bm-toolbar-right{ display:flex; align-items:center; gap:.5rem; flex-wrap:wrap; }
+
+/* Search box (pill) */
+.bm-searchbox.input-group,
+.bm-monthbox.input-group{
+  border-radius:999px;
+  overflow:hidden;
+  background: var(--bs-body-bg);
+  box-shadow: 0 2px 10px rgba(67,89,113,.08);
+  border:1px solid rgba(67,89,113,.16);
+}
+.bm-searchbox .input-group-text,
+.bm-monthbox .input-group-text{
+  background: transparent;
+  border:0;
+  color: rgba(67,89,113,.7);
+}
+.bm-searchbox .form-control,
+.bm-monthbox .form-control{
+  border:0;
+  box-shadow:none !important;
+}
+.bm-searchbox .btn,
+.bm-monthbox .btn{
+  border:0;
+}
+.bm-searchbox .bm-clear{
+  background: transparent;
+  color: rgba(67,89,113,.65);
+}
+.bm-searchbox .bm-clear:hover{
+  background: rgba(67,89,113,.08);
+}
+
+/* Card premium feel */
+.card.bm-premium{
+  box-shadow: 0 10px 28px rgba(67,89,113,.12);
+  border:1px solid rgba(67,89,113,.14);
+}
+.bm-hero{
+  position:relative;
+  overflow:hidden;
+}
+.bm-hero::before{
+  content:"";
+  position:absolute; inset:0;
+  background: radial-gradient(1200px 400px at 20% 0%, rgba(105,108,255,.22), transparent 60%),
+              radial-gradient(900px 360px at 100% 30%, rgba(3,195,236,.18), transparent 60%);
+  pointer-events:none;
+}
+.bm-hero .bm-hero-inner{ position:relative; z-index:1; }
+
+/* Mini badge for visibility */
+.badge.bm-badge-soft{
+  background: rgba(105,108,255,.12);
+  color: rgb(105,108,255);
+  border:1px solid rgba(105,108,255,.25);
+}
+
+/* Diskusi: emoji/sticker panel */
+.wa-panel{
+  position:absolute;
+  left:0;
+  bottom: calc(100% + .5rem);
+  width: min(360px, 92vw);
+  background: var(--bs-body-bg);
+  border:1px solid rgba(67,89,113,.16);
+  border-radius: 16px;
+  box-shadow: 0 14px 40px rgba(67,89,113,.18);
+  padding:.75rem;
+  display:none;
+}
+.wa-panel.show{ display:block; }
+.wa-panel-grid{
+  display:grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap:.35rem;
+}
+.wa-emoji-btn, .wa-sticker-btn{
+  border:0;
+  background: rgba(67,89,113,.06);
+  border-radius: 10px;
+  padding:.35rem .2rem;
+  font-size: 1.05rem;
+  line-height:1;
+}
+.wa-emoji-btn:hover, .wa-sticker-btn:hover{ background: rgba(67,89,113,.12); }
+.wa-sticker{
+  font-size: 2.2rem;
+  line-height:1;
+  display:inline-flex;
+  padding:.25rem .4rem;
+  border-radius: 16px;
+  background: rgba(67,89,113,.06);
+}
+
+/* Dokumen Digital: file row */
+.doc-vis-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:.35rem;
+  padding:.25rem .55rem;
+  border-radius: 999px;
+  font-size: .75rem;
+  border:1px solid rgba(67,89,113,.16);
+  background: rgba(67,89,113,.06);
+}
+.doc-vis-badge.is-public{ background: rgba(3,195,236,.10); border-color: rgba(3,195,236,.22); }
+.doc-vis-badge.is-private{ background: rgba(255,171,0,.10); border-color: rgba(255,171,0,.22); }
+.doc-vis-badge.is-ceo{ background: rgba(105,108,255,.12); border-color: rgba(105,108,255,.25); }

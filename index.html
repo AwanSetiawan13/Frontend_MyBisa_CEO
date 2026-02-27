@@ -1,0 +1,541 @@
+<!-- login.html (Sneat-style Premium Auth Cover) -->
+<!doctype html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Login • CEO Panel</title>
+
+  <!-- Sneat FREE assets (CDN) -->
+  <link rel="stylesheet" href="https://demos.themeselection.com/sneat-bootstrap-html-admin-template-free/assets/vendor/fonts/boxicons.css">
+  <link rel="stylesheet" href="https://demos.themeselection.com/sneat-bootstrap-html-admin-template-free/assets/vendor/css/core.css">
+  <link rel="stylesheet" href="https://demos.themeselection.com/sneat-bootstrap-html-admin-template-free/assets/vendor/css/theme-default.css">
+  <link rel="stylesheet" href="https://demos.themeselection.com/sneat-bootstrap-html-admin-template-free/assets/css/demo.css">
+
+  <!-- Optional: CSS project kamu (kalau ada). Aman kalau tidak ada file -->
+  <link rel="stylesheet" href="./style.css" />
+
+  <style>
+    :root{
+      --bm-primary: #696cff;
+      --bm-cyan: #03c3ec;
+      --bm-bg: #f5f5f9;
+      --bm-card: rgba(255,255,255,.78);
+      --bm-card-border: rgba(67, 89, 113, .12);
+      --bm-text: #233446;
+      --bm-muted: rgba(35,52,70,.72);
+      --bm-shadow: 0 18px 50px rgba(17, 24, 39, .12);
+      --bm-radius: 18px;
+    }
+    html[data-theme="dark"]{
+      --bm-bg: #0b1220;
+      --bm-card: rgba(15, 23, 42, .68);
+      --bm-card-border: rgba(255,255,255,.12);
+      --bm-text: rgba(255,255,255,.92);
+      --bm-muted: rgba(255,255,255,.70);
+      --bm-shadow: 0 18px 55px rgba(0, 0, 0, .45);
+    }
+
+    body{
+      min-height: 100vh;
+      background:
+        radial-gradient(1200px 700px at 8% 10%, rgba(105,108,255,.25), transparent 60%),
+        radial-gradient(900px 550px at 95% 35%, rgba(3,195,236,.18), transparent 55%),
+        radial-gradient(700px 450px at 70% 95%, rgba(255,171,0,.10), transparent 50%),
+        var(--bm-bg);
+      overflow-x: hidden;
+    }
+
+    /* Auth Cover Layout */
+    .bm-auth{
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 26px;
+    }
+    .bm-shell{
+      width: 100%;
+      max-width: 1100px;
+      border-radius: 24px;
+      box-shadow: var(--bm-shadow);
+      border: 1px solid var(--bm-card-border);
+      overflow: hidden;
+      backdrop-filter: blur(10px);
+      background: linear-gradient(180deg, rgba(255,255,255,.35), rgba(255,255,255,.15));
+    }
+    html[data-theme="dark"] .bm-shell{
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+    }
+
+    .bm-left{
+      position: relative;
+      padding: 42px 42px 34px;
+      color: #fff;
+      background: linear-gradient(135deg, #2b2dff 0%, #696cff 45%, #03c3ec 100%);
+    }
+    .bm-left::after{
+      content:"";
+      position:absolute; inset:-20%;
+      background:
+        radial-gradient(circle at 25% 20%, rgba(255,255,255,.32), transparent 35%),
+        radial-gradient(circle at 80% 35%, rgba(255,255,255,.22), transparent 40%),
+        radial-gradient(circle at 65% 90%, rgba(255,255,255,.18), transparent 45%);
+      transform: rotate(12deg);
+      opacity: .9;
+      pointer-events:none;
+    }
+    .bm-brand{
+      position: relative;
+      display:flex;
+      align-items:center;
+      gap:12px;
+      z-index: 1;
+    }
+    .bm-logo{
+      width: 44px; height: 44px;
+      border-radius: 14px;
+      display:grid; place-items:center;
+      background: rgba(255,255,255,.22);
+      border: 1px solid rgba(255,255,255,.28);
+      box-shadow: 0 12px 30px rgba(0,0,0,.18);
+      font-weight: 900;
+      letter-spacing: .5px;
+    }
+    .bm-brand h4{
+      margin:0;
+      font-weight: 800;
+      letter-spacing: .2px;
+      color:#fff;
+    }
+    .bm-brand p{
+      margin:0;
+      opacity:.86;
+      font-size:.9rem;
+    }
+
+    .bm-hero{
+      position: relative;
+      z-index: 1;
+      margin-top: 26px;
+    }
+    .bm-hero h2{
+      font-weight: 900;
+      letter-spacing: .2px;
+      margin: 0 0 10px;
+      line-height: 1.1;
+      color:#fff;
+    }
+    .bm-hero .lead{
+      opacity:.92;
+      max-width: 420px;
+      margin-bottom: 18px;
+    }
+    .bm-bullets{
+      display:grid;
+      gap: 10px;
+      margin: 18px 0 0;
+      padding:0;
+      list-style:none;
+      max-width: 460px;
+    }
+    .bm-bullets li{
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+      background: rgba(255,255,255,.14);
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+    .bm-bullets i{
+      margin-top: 2px;
+      font-size: 1.15rem;
+    }
+
+    .bm-illus{
+      position: relative;
+      z-index: 1;
+      margin-top: 18px;
+      border-radius: 18px;
+      padding: 14px;
+      border: 1px solid rgba(255,255,255,.20);
+      background: rgba(0,0,0,.08);
+    }
+    .bm-illus svg{ width: 100%; height: auto; display:block; }
+
+    /* Right panel */
+    .bm-right{
+      padding: 40px 36px;
+      background: var(--bm-card);
+    }
+    .bm-topbar{
+      display:flex;
+      justify-content: space-between;
+      align-items:center;
+      margin-bottom: 18px;
+    }
+    .bm-chip{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--bm-card-border);
+      background: rgba(255,255,255,.55);
+      color: var(--bm-text);
+      cursor:pointer;
+      user-select:none;
+    }
+    html[data-theme="dark"] .bm-chip{
+      background: rgba(15,23,42,.55);
+      color: var(--bm-text);
+    }
+
+    .bm-card{
+      border-radius: var(--bm-radius);
+      border: 1px solid var(--bm-card-border);
+      background: rgba(255,255,255,.75);
+      box-shadow: 0 12px 34px rgba(17, 24, 39, .10);
+      overflow:hidden;
+    }
+    html[data-theme="dark"] .bm-card{
+      background: rgba(15,23,42,.72);
+      box-shadow: 0 14px 40px rgba(0,0,0,.35);
+    }
+    .bm-card .bm-accent{
+      height: 5px;
+      background: linear-gradient(90deg, var(--bm-primary), var(--bm-cyan));
+    }
+
+    .bm-title{
+      margin: 0;
+      color: var(--bm-text);
+      font-weight: 900;
+      letter-spacing: .2px;
+    }
+    .bm-sub{
+      margin: 6px 0 0;
+      color: var(--bm-muted);
+      font-size: .92rem;
+    }
+
+    /* Inputs */
+    .bm-form .form-control{
+      border-radius: 14px;
+      padding: 12px 14px;
+      border: 1px solid rgba(67,89,113,.18);
+      background: rgba(255,255,255,.78);
+    }
+    html[data-theme="dark"] .bm-form .form-control{
+      background: rgba(2,6,23,.25);
+      border-color: rgba(255,255,255,.12);
+      color: var(--bm-text);
+    }
+    html[data-theme="dark"] .bm-form .form-control::placeholder{ color: rgba(255,255,255,.55); }
+
+    .bm-form .input-group-text{
+      border-radius: 14px;
+      border: 1px solid rgba(67,89,113,.18);
+      background: rgba(255,255,255,.72);
+    }
+    html[data-theme="dark"] .bm-form .input-group-text{
+      background: rgba(2,6,23,.18);
+      border-color: rgba(255,255,255,.12);
+      color: rgba(255,255,255,.85);
+    }
+
+    /* Buttons */
+    .bm-btn{
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-weight: 700;
+      letter-spacing: .2px;
+    }
+    .bm-btn-primary{
+      background: linear-gradient(135deg, var(--bm-primary), var(--bm-cyan));
+      border: none;
+      box-shadow: 0 12px 28px rgba(105,108,255,.22);
+    }
+    .bm-btn-primary:hover{ filter: brightness(1.02); transform: translateY(-1px); }
+    .bm-btn-outline{
+      border-radius: 14px;
+      padding: 12px 14px;
+      border: 1px solid var(--bm-card-border);
+      background: rgba(255,255,255,.55);
+    }
+    html[data-theme="dark"] .bm-btn-outline{
+      background: rgba(15,23,42,.52);
+      color: var(--bm-text);
+    }
+
+    /* Divider */
+    .bm-or{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      color: var(--bm-muted);
+      font-size: .88rem;
+      margin: 14px 0;
+    }
+    .bm-or::before,.bm-or::after{
+      content:"";
+      height: 1px;
+      flex: 1;
+      background: rgba(67,89,113,.18);
+    }
+    html[data-theme="dark"] .bm-or::before,
+    html[data-theme="dark"] .bm-or::after{ background: rgba(255,255,255,.12); }
+
+    /* Responsive: left panel hidden on small */
+    @media (max-width: 991.98px){
+      .bm-left{ display:none; }
+      .bm-right{ padding: 28px 18px; }
+      .bm-shell{ max-width: 520px; }
+    }
+
+    /* tiny animation */
+    .bm-pop{ animation: bmPop .45s ease-out both; }
+    @keyframes bmPop{
+      from{ transform: translateY(10px); opacity: .0; }
+      to{ transform: translateY(0); opacity: 1; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="bm-auth">
+    <div class="bm-shell bm-pop">
+      <div class="row g-0">
+        <!-- LEFT COVER -->
+        <div class="col-lg-6 bm-left">
+          <div class="bm-brand">
+            <div class="bm-logo">BM</div>
+            <div>
+              <h4>BISA MEDIA</h4>
+              <p>Control Center •</p>
+            </div>
+          </div>
+
+          <div class="bm-hero">
+            <h2>Semua Pasti<br/>BISA.</h2>
+            <div class="lead">
+              Akses dashboard premium untuk memonitor karyawan, payroll, dokumen, notifikasi, dan diskusi internal.
+            </div>
+
+            <ul class="bm-bullets">
+              <li><i class="bx bx-shield-quarter"></i><div><b>Aman</b><div style="opacity:.9">Role & permission terstruktur.</div></div></li>
+              <li><i class="bx bx-line-chart"></i><div><b>Realtime</b><div style="opacity:.9">Aktivitas & laporan cepat.</div></div></li>
+              <li><i class="bx bx-folder-open"></i><div><b>Dokumen</b><div style="opacity:.9">Privasi CEO + komentar file.</div></div></li>
+            </ul>
+
+            <!-- <div class="bm-illus mt-4">
+              Inline SVG illustration (no external image needed)
+              <svg viewBox="0 0 820 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration">
+                <defs>
+                  <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="rgba(255,255,255,.95)"/>
+                    <stop offset="1" stop-color="rgba(255,255,255,.75)"/>
+                  </linearGradient>
+                </defs>
+                <rect x="20" y="30" width="780" height="360" rx="22" fill="rgba(255,255,255,.18)" stroke="rgba(255,255,255,.25)"/>
+                <rect x="60" y="70" width="360" height="120" rx="16" fill="url(#g1)" opacity=".92"/>
+                <rect x="440" y="70" width="300" height="120" rx="16" fill="url(#g1)" opacity=".78"/>
+                <rect x="60" y="210" width="680" height="140" rx="18" fill="rgba(255,255,255,.22)" stroke="rgba(255,255,255,.25)"/>
+                <circle cx="110" cy="130" r="26" fill="rgba(105,108,255,.85)"/>
+                <rect x="150" y="108" width="210" height="12" rx="6" fill="rgba(35,52,70,.75)"/>
+                <rect x="150" y="132" width="160" height="10" rx="5" fill="rgba(35,52,70,.55)"/>
+                <rect x="150" y="154" width="120" height="10" rx="5" fill="rgba(35,52,70,.45)"/>
+                <rect x="470" y="110" width="220" height="14" rx="7" fill="rgba(35,52,70,.55)"/>
+                <rect x="470" y="138" width="160" height="12" rx="6" fill="rgba(35,52,70,.35)"/>
+                <rect x="90" y="250" width="600" height="14" rx="7" fill="rgba(255,255,255,.55)"/>
+                <rect x="90" y="280" width="520" height="14" rx="7" fill="rgba(255,255,255,.45)"/>
+                <rect x="90" y="310" width="560" height="14" rx="7" fill="rgba(255,255,255,.35)"/>
+                <circle cx="720" cy="300" r="26" fill="rgba(3,195,236,.85)"/>
+              </svg>
+            </div> -->
+          </div>
+        </div>
+
+        <!-- RIGHT FORM -->
+        <div class="col-lg-6 bm-right">
+          <div class="bm-topbar">
+            <div class="text-muted" style="font-size:.92rem;">
+              <!-- <i class="bx bx-lock-alt"></i> Secure Login -->
+            </div>
+
+            <button type="button" class="bm-chip" id="bmThemeToggle" aria-label="Toggle theme">
+              <i class="bx bx-moon" id="bmThemeIcon"></i>
+              <span id="bmThemeLabel">Dark</span>
+            </button>
+          </div>
+
+          <div class="bm-card">
+            <div class="bm-accent"></div>
+            <div class="p-4 p-sm-5">
+              <h3 class="bm-title">Masuk</h3>
+              <!-- <p class="bm-sub">Silakan login untuk melanjutkan ke CEO Panel.</p> -->
+
+              <div class="mt-4">
+                <!-- <button type="button" class="btn bm-btn bm-btn-outline w-100" id="btnGoogle">
+                  <i class="bx bxl-google me-1"></i> Lanjutkan dengan Google (demo)
+                </button> -->
+
+                <!-- <div class="bm-or">atau</div> -->
+
+                <form id="loginForm" class="bm-form" novalidate>
+                  <div class="mb-3">
+                    <label class="form-label" for="email">Email / Username</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="email"
+                      name="email"
+                      placeholder="contoh: ceo@bisamedia.id"
+                      autocomplete="username"
+                      required
+                    />
+                    <div class="invalid-feedback">Wajib diisi.</div>
+                  </div>
+
+                  <div class="mb-3">
+                    <div class="d-flex justify-content-between">
+                      <label class="form-label" for="password">Password</label>
+                      <a href="javascript:void(0)"><small>Lupa Password?</small></a>
+                    </div>
+
+                    <div class="input-group input-group-merge">
+                      <input
+                        type="password"
+                        id="password"
+                        class="form-control"
+                        name="password"
+                        placeholder="••••••••"
+                        autocomplete="current-password"
+                        required
+                      />
+                      <span class="input-group-text cursor-pointer" id="togglePwd">
+                        <i class="bx bx-hide" id="pwdIcon"></i>
+                      </span>
+                      <div class="invalid-feedback">Wajib diisi.</div>
+                    </div>
+                  </div>
+
+                  <div class="mb-3 d-flex justify-content-between align-items-center">
+                    <div class="form-check">
+                      <input class="form-check-input" type="checkbox" id="remember" />
+                      <label class="form-check-label" for="remember">Ingat saya</label>
+                    </div>
+                    <!-- <span class="text-muted" style="font-size:.85rem;">
+                      <i class="bx bx-time-five"></i> last login demo
+                    </span> -->
+                  </div>
+
+                  <button 
+                    class="btn bm-btn bm-btn-primary w-100 text-white"
+                    type="button"
+                    onclick="window.location.href='ceo_dashboard.html'">
+
+                    <span class="d-inline-flex align-items-center justify-content-center gap-2">
+                      <i class="bx bx-log-in-circle"></i>
+                      <span>Login</span>
+                    </span>
+
+                  </button>
+
+                  <div class="text-center mt-3 text-muted" style="font-size:.86rem;">
+                    Demo statis: setelah login kamu akan diarahkan ke Dashboard.
+                  </div>
+                </form>
+              </div>
+
+              <div class="mt-4 text-center">
+                <span class="text-muted">Belum punya akses?</span>
+                <a href="javascript:void(0)"><b>Hubungi Admin</b></a>
+              </div>
+            </div>
+          </div>
+
+          <div class="text-center mt-4" style="font-size:.82rem; color: var(--bm-muted);">
+            © <span id="year"></span> Bisa Media • Sneat style
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Optional Sneat helpers -->
+  <script src="https://demos.themeselection.com/sneat-bootstrap-html-admin-template-free/assets/vendor/js/helpers.js"></script>
+  <script src="https://demos.themeselection.com/sneat-bootstrap-html-admin-template-free/assets/js/config.js"></script>
+
+  <script>
+    const $ = (s, r=document) => r.querySelector(s);
+    const html = document.documentElement;
+    const THEME_KEY = "bmTheme";
+
+    // Year
+    $("#year").textContent = new Date().getFullYear();
+
+    // Password toggle
+    const pwd = $("#password");
+    $("#togglePwd").addEventListener("click", () => {
+      const isPwd = pwd.type === "password";
+      pwd.type = isPwd ? "text" : "password";
+      $("#pwdIcon").className = isPwd ? "bx bx-show" : "bx bx-hide";
+    });
+
+    // Theme apply
+    function applyTheme(theme){
+      html.setAttribute("data-theme", theme);
+      const isDark = theme === "dark";
+      $("#bmThemeIcon").className = isDark ? "bx bx-sun" : "bx bx-moon";
+      $("#bmThemeLabel").textContent = isDark ? "Light" : "Dark";
+    }
+    const saved = localStorage.getItem(THEME_KEY);
+    if(saved === "dark" || saved === "light"){
+      applyTheme(saved);
+    } else {
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      applyTheme(prefersDark ? "dark" : "light");
+    }
+    $("#bmThemeToggle").addEventListener("click", () => {
+      const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      localStorage.setItem(THEME_KEY, next);
+      applyTheme(next);
+    });
+
+    // Google demo
+    $("#btnGoogle").addEventListener("click", () => {
+      // demo: langsung redirect
+      window.location.href = "./ceo_dashboard.html";
+    });
+
+    // Login demo
+    const email = $("#email");
+    const pass  = $("#password");
+    $("#loginForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      let ok = true;
+      [email, pass].forEach(el => {
+        if(!el.value.trim()){
+          el.classList.add("is-invalid");
+          ok = false;
+        } else {
+          el.classList.remove("is-invalid");
+        }
+      });
+      if(!ok) return;
+
+      // loading state
+      $("#btnLogin").setAttribute("disabled", "disabled");
+      $("#btnSpin").classList.remove("d-none");
+      $("#btnLoginText").textContent = "Masuk...";
+
+      setTimeout(() => {
+        window.location.href = "./ceo_dashboard.html";
+      }, 650);
+    });
+  </script>
+</body>
+</html>
